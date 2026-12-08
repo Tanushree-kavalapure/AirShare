@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/messages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="messages" data-title="Messages">
+  <main class="page chat" id="chat">
+    <section class="convos" aria-label="Conversations">
+      <div class="convos-head">
+        <div class="row between"><h1>Messages</h1><button class="icon-btn" type="button" id="new-message" aria-label="New message" data-tooltip="New message"><i data-icon="edit"></i></button></div>
+        <div class="search"><i data-icon="search"></i><input class="input" type="search" id="convo-search" placeholder="Search conversations" aria-label="Search conversations"></div>
+        <div class="tabs" id="convo-tabs">
+          <button class="tab" type="button" data-value="all" aria-pressed="true">All</button>
+          <button class="tab" type="button" data-value="group" aria-pressed="false">Group</button>
+          <button class="tab" type="button" data-value="private" aria-pressed="false">Private</button>
+        </div>
+      </div>
+      <ul class="convo-list" id="convo-list"></ul>
+    </section>
+
+    <section class="thread" aria-label="Conversation">
+      <header class="thread-head">
+        <button class="icon-btn back-btn" type="button" id="back" aria-label="Back to conversations"><i data-icon="arrowLeft"></i></button>
+        <span id="thread-avatar"></span>
+        <div class="grow"><h3 class="truncate" id="thread-name"></h3><p class="truncate" id="thread-meta"></p></div>
+        <span class="badge badge-warning">Demo · offline</span>
+        <button class="icon-btn" type="button" id="info-toggle" aria-label="Conversation details"><i data-icon="info"></i></button>
+      </header>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <div class="recipient" id="recipient"></div>
+        <div class="attachment" id="attachment" hidden></div>
+        <div class="composer-row">
+          <button class="icon-btn" type="button" id="attach" aria-label="Attach a file"><i data-icon="paperclip"></i></button>
+          <input type="file" id="attach-input" hidden>
+          <input class="input" id="text" placeholder="Write a message" aria-label="Message" autocomplete="off" maxlength="1000">
+          <div class="dropdown">
+            <button class="icon-btn" type="button" id="emoji" aria-label="Insert emoji"><i data-icon="smile"></i></button>
+            <div class="dropdown-menu emoji-menu" id="emoji-menu" hidden></div>
+          </div>
+          <button class="btn btn-primary send" type="submit" aria-label="Send"><i data-icon="send"></i><span>Send</span></button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="details" aria-label="Details">
+      <div class="row between details-head"><h3>Details</h3><button class="icon-btn details-close" type="button" id="details-close" aria-label="Close details"><i data-icon="x"></i></button></div>
+      <div id="details"></div>
+    </aside>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/messages.js"></script>
+</body>
+</html>

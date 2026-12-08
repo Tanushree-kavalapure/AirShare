@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Sharing — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/files.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="files" data-title="File Sharing">
+  <main class="page">
+    <div class="page-head">
+      <div><h1>File Sharing</h1><p>Send and receive files across connected devices.</p></div>
+      <button class="btn btn-primary" type="button" id="upload-btn"><i data-icon="upload"></i> Upload Files</button>
+    </div>
+
+    <section class="card">
+      <div class="field recipient-field">
+        <label for="recipient">Share with</label>
+        <select class="select" id="recipient"></select>
+      </div>
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="drop-hint">
+        <span class="icon-tile"><i data-icon="upload" class="icon-lg"></i></span>
+        <strong>Drop files here to share</strong>
+        <span>or browse files from your device</span>
+        <small id="drop-hint"></small>
+      </div>
+      <input type="file" id="file-input" multiple hidden>
+      <ul class="upload-errors" id="upload-errors" role="alert"></ul>
+    </section>
+
+    <section class="card card-flush">
+      <div class="card-head"><h3>Upload queue</h3><span class="demo-tag">Simulated · nothing leaves this device</span></div>
+      <ul id="queue"></ul>
+    </section>
+
+    <section class="card card-flush">
+      <div class="card-head">
+        <h3>Shared files</h3>
+        <div class="search file-search"><i data-icon="search"></i><input class="input" type="search" id="file-search" placeholder="Search files" aria-label="Search files"></div>
+        <div class="tabs" id="filters">
+          <button class="tab" type="button" data-value="all" aria-pressed="true">All Files</button>
+          <button class="tab" type="button" data-value="Documents" aria-pressed="false">Documents</button>
+          <button class="tab" type="button" data-value="Images" aria-pressed="false">Images</button>
+          <button class="tab" type="button" data-value="Videos" aria-pressed="false">Videos</button>
+          <button class="tab" type="button" data-value="Archives" aria-pressed="false">Archives</button>
+        </div>
+      </div>
+      <table class="table stack-table">
+        <thead><tr><th>File</th><th>Shared By</th><th>Shared With</th><th>Size</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="state" id="empty" hidden><span class="icon-tile"><i data-icon="search"></i></span><h4>No files found</h4><p>Try a different filter or search term.</p></div>
+    </section>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/files.js"></script>
+</body>
+</html>

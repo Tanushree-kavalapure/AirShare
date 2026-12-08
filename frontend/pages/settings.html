@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="settings" data-title="Settings">
+  <main class="page">
+    <div class="page-head">
+      <div><h1>Settings</h1><p>Preferences are saved in this browser. Network rules take effect once the server exists.</p></div>
+    </div>
+    <div class="settings">
+      <nav class="settings-nav" id="settings-nav" aria-label="Settings sections"></nav>
+      <form class="card settings-panel" id="settings-form" novalidate>
+        <div id="panel"></div>
+        <div class="save-bar" id="save-bar">
+          <span id="save-state" role="status">No changes</span>
+          <button class="btn btn-secondary" type="button" id="discard" disabled>Discard</button>
+          <button class="btn btn-primary" type="submit" id="save" disabled>Save changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connected Devices — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/devices.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="devices" data-title="Devices">
+  <main class="page">
+    <div class="page-head">
+      <div><h1>Connected Devices</h1><p>Manage the devices currently connected to your AirShare session.</p></div>
+      <a class="btn btn-secondary" href="qr.html"><i data-icon="qr"></i> Show QR Code</a>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="device-grid" id="devices"></div>
+    <div class="card state" id="empty" hidden>
+      <span class="icon-tile"><i data-icon="devices"></i></span>
+      <h4>Your network is waiting for devices.</h4>
+      <a class="btn btn-primary" href="qr.html"><i data-icon="qr"></i> Show QR Code</a>
+    </div>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/devices.js"></script>
+</body>
+</html>

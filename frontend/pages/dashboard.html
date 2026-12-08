@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="dashboard" data-title="Overview">
+  <main class="page dashboard">
+    <div class="dash-main">
+      <div>
+        <h1 id="greeting">Good evening</h1>
+        <p class="muted">Here's what's happening on your AirShare network.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <section class="quick">
+        <a class="card card-interactive row" href="files.html"><span class="icon-tile"><i data-icon="upload" class="icon-lg"></i></span><span class="grow"><strong>Send a File</strong><span>Share with one device or everyone</span></span><i data-icon="arrowRight"></i></a>
+        <a class="card card-interactive row" href="messages.html"><span class="icon-tile"><i data-icon="message" class="icon-lg"></i></span><span class="grow"><strong>Open Messages</strong><span>Group and private conversations</span></span><i data-icon="arrowRight"></i></a>
+      </section>
+      <section class="card">
+        <div class="card-head"><h3>Network status</h3><a class="btn btn-secondary btn-sm" href="qr.html"><i data-icon="qr"></i> View QR</a></div>
+        <dl class="net-grid" id="network"></dl>
+      </section>
+    </div>
+    <aside class="card activity">
+      <div class="card-head"><h3>Recent activity</h3><a class="link" href="history.html">View history</a></div>
+      <ul id="activity"></ul>
+    </aside>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

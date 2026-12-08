@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/onboarding.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="flow">
+    <header class="flow-head">
+      <a class="logo" href="index.html" data-logo>AirShare</a>
+      <a class="btn btn-ghost btn-sm" href="onboarding.html"><i data-icon="arrowLeft"></i> Back</a>
+    </header>
+    <main class="flow-body">
+      <ol class="stepper" aria-label="Setup progress">
+        <li class="done"><span>01</span> Welcome</li>
+        <li aria-current="step"><span>02</span> Profile</li>
+        <li><span>03</span> Connect</li>
+      </ol>
+      <div class="flow-intro">
+        <h1>Set up your profile</h1>
+        <p>This is how other devices will recognise you.</p>
+      </div>
+      <form id="profile-form" class="card form-panel" novalidate>
+        <div class="field">
+          <label for="name">Display name</label>
+          <input class="input" id="name" name="name" maxlength="24" autocomplete="nickname" placeholder="e.g. Alex" aria-describedby="name-error">
+          <span class="field-error" id="name-error" hidden></span>
+        </div>
+        <div class="field">
+          <label for="device">Device name</label>
+          <input class="input" id="device" name="device" maxlength="32" placeholder="e.g. Studio Laptop" aria-describedby="device-error">
+          <span class="field-error" id="device-error" hidden></span>
+        </div>
+        <div class="field">
+          <label for="type">Device type</label>
+          <select class="select" id="type" name="type">
+            <option>Laptop</option><option>Desktop</option><option>Smartphone</option><option>Tablet</option><option>Other</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>Avatar</legend>
+          <div class="avatar-picker" id="avatar-picker"></div>
+        </fieldset>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Continue <i data-icon="arrowRight"></i></button>
+      </form>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/onboarding.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="flow">
+    <header class="flow-head">
+      <a class="logo" href="index.html" data-logo>AirShare</a>
+      <a class="btn btn-ghost btn-sm" href="index.html">Exit setup</a>
+    </header>
+    <main class="flow-body">
+      <ol class="stepper" aria-label="Setup progress">
+        <li aria-current="step"><span>01</span> Welcome</li>
+        <li><span>02</span> Profile</li>
+        <li><span>03</span> Connect</li>
+      </ol>
+      <div class="flow-intro">
+        <h1>Welcome to AirShare</h1>
+        <p>Set up your device and start sharing across your local network.</p>
+      </div>
+      <form id="mode-form" class="stack">
+        <fieldset class="choices">
+          <legend class="sr-only">How will you use AirShare?</legend>
+          <label class="choice">
+            <input type="radio" name="mode" value="host">
+            <span class="choice-mark"><i data-icon="check"></i></span>
+            <span class="icon-tile"><i data-icon="server" class="icon-lg"></i></span>
+            <strong>Host a Network</strong>
+            <span>Start a sharing session from this device.</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" value="join">
+            <span class="choice-mark"><i data-icon="check"></i></span>
+            <span class="icon-tile"><i data-icon="network" class="icon-lg"></i></span>
+            <strong>Join a Network</strong>
+            <span>Connect to an existing AirShare session.</span>
+          </label>
+        </fieldset>
+        <button class="btn btn-primary btn-lg btn-block" id="continue" type="submit" disabled>Continue <i data-icon="arrowRight"></i></button>
+      </form>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/onboarding.js"></script>
+</body>
+</html>

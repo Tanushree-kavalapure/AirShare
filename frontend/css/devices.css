@@ -1,0 +1,8 @@
+.device-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); }
+.device { display: flex; flex-direction: column; gap: var(--space-4); }
+.device h3 { font-size: 18px; }
+.device dl div, .detail-list div { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--subtle-border); font-size: 13px; }
+.device dt, .detail-list dt { color: var(--muted-text); }
+.device dd, .detail-list dd { color: var(--primary-text); }
+.detail-list { margin-bottom: var(--space-3); }
+.device-actions { margin-top: auto; }

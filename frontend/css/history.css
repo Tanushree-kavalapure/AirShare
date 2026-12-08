@@ -1,0 +1,7 @@
+.history-search { width: 260px; }
+.direction { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.direction .icon { width: 16px; height: 16px; }
+.direction.sent { color: var(--accent-hover); }
+.direction.received { color: var(--cyan); }
+.reason { display: block; margin-top: 2px; font-size: 12px; color: var(--muted-text); }
+tr.failed td { background: color-mix(in srgb, var(--error) 5%, transparent); }

@@ -1,0 +1,65 @@
+/* AirShare design tokens.
+   Fonts: Space Grotesk / Inter are used when installed. To bundle them, put the
+   .woff2 files in ../assets/fonts/ and add matching @font-face rules here. */
+:root {
+  --main-background: #080F1E;
+  --secondary-background: #0D1729;
+  --card-background: #111E33;
+  --elevated-background: #172640;
+
+  --primary-blue: #3678F6;
+  --blue-hover: #4B8FFF;
+  --blue-active: #2C66D6;
+  --cyan: #22C7E8;
+
+  --primary-text: #F1F5FC;
+  --secondary-text: #D4DEEC;
+  --muted-text: #94A3B8;
+  --disabled-text: #64748B;
+
+  --primary-border: #26364D;
+  --subtle-border: #1B2A40;
+
+  --success: #22C55E;
+  --warning: #F5A524;
+  --error: #EF4444;
+  --info: #38BDF8;
+  --purple: #9B8AFB;
+
+  /* QR codes need a true white field to scan reliably. */
+  --qr-light: #FFFFFF;
+
+  --accent: var(--primary-blue);
+  --accent-hover: var(--blue-hover);
+  --accent-tint: color-mix(in srgb, var(--accent) 14%, transparent);
+
+  --font-heading: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --container: 1280px;
+  --page-pad: 40px;
+  --card-pad: var(--space-5);
+  --row-pad: var(--space-4);
+
+  --nav-height: 76px;
+  --topbar-height: 68px;
+  --sidebar-width: 240px;
+}
+
+:root[data-accent="cyan"] { --accent: #1596B4; --accent-hover: var(--cyan); }
+:root[data-accent="purple"] { --accent: #7766E0; --accent-hover: var(--purple); }
+:root[data-density="compact"] { --card-pad: var(--space-4); --row-pad: var(--space-2); }

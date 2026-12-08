@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Connection — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/onboarding.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="qr" data-title="QR Connection">
+  <main class="page">
+    <div class="page-head">
+      <div><h1>QR Connection</h1><p>Bring another device into your AirShare session.</p></div>
+    </div>
+    <div class="panels">
+      <section class="card panel panel-center">
+        <h3>Your Network</h3>
+        <div class="qr-box" id="qr-code"></div>
+        <p class="qr-url" id="qr-url"></p>
+        <div class="row-wrap qr-actions">
+          <button class="btn btn-primary" type="button" id="qr-copy"><i data-icon="copy"></i> Copy</button>
+          <button class="btn btn-secondary" type="button" id="qr-download"><i data-icon="download"></i> Download QR</button>
+          <button class="btn btn-secondary" type="button" id="qr-refresh"><i data-icon="refresh"></i> Refresh QR</button>
+        </div>
+        <div class="notice"><i data-icon="info"></i><span>Sample LAN address. The code scans, but nothing answers there until the AirShare server is built and supplies this device's real address.</span></div>
+      </section>
+      <section class="card panel">
+        <h3>Join an Existing Network</h3>
+        <ol class="how-list">
+          <li>Connect to the same Wi-Fi or local network as the host.</li>
+          <li>Scan the host's QR code with your camera, or type the address below.</li>
+          <li>Keep the page open while you share.</li>
+        </ol>
+        <div id="join-root"></div>
+      </section>
+    </div>
+  </main>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/qrcode.js"></script>
+  <script src="../js/qr.js"></script>
+</body>
+</html>

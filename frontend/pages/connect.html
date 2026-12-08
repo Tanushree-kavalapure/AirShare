@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect — AirShare</title>
+  <link rel="icon" href="../assets/icons/airshare.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/onboarding.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="flow">
+    <header class="flow-head">
+      <a class="logo" href="index.html" data-logo>AirShare</a>
+      <a class="btn btn-ghost btn-sm" href="profile.html"><i data-icon="arrowLeft"></i> Back</a>
+    </header>
+    <main class="flow-body wide">
+      <ol class="stepper" aria-label="Setup progress">
+        <li class="done"><span>01</span> Welcome</li>
+        <li class="done"><span>02</span> Profile</li>
+        <li aria-current="step"><span>03</span> Connect</li>
+      </ol>
+      <div class="flow-intro">
+        <h1>Connect your devices</h1>
+        <p>Host a session from this device, or join one that is already running.</p>
+      </div>
+      <div class="panels">
+        <section class="card panel" data-panel="host">
+          <h3>Create a Network</h3>
+          <p class="muted">Start an AirShare session and allow other devices to connect.</p>
+          <button class="btn btn-primary btn-lg" id="start-host" type="button"><i data-icon="power"></i> Start Hosting</button>
+          <dl class="facts">
+            <div><dt>Host device</dt><dd id="host-device"></dd></div>
+            <div><dt>Network status</dt><dd id="host-status"><span class="badge">Not hosting</span></dd></div>
+            <div><dt>Connection address</dt><dd id="host-address" class="muted">Shown after hosting starts</dd></div>
+          </dl>
+          <div class="qr-slot" id="host-qr"><i data-icon="qr" class="icon-lg"></i><span>QR code appears after hosting</span></div>
+          <div class="notice" id="host-note" hidden><i data-icon="info"></i><span>Preview only. No server is running, and this sample address will not accept connections.</span></div>
+        </section>
+        <section class="card panel" data-panel="join">
+          <h3>Join an Existing Network</h3>
+          <p class="muted">Connect to another device hosting AirShare.</p>
+          <div id="join-root"></div>
+        </section>
+      </div>
+      <div class="flow-footer">
+        <a class="btn btn-secondary btn-lg" href="dashboard.html">Open demo dashboard <i data-icon="arrowRight"></i></a>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/qrcode.js"></script>
+  <script src="../js/qr.js"></script>
+  <script src="../js/onboarding.js"></script>
+</body>
+</html>
