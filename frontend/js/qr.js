@@ -1,7 +1,6 @@
-/* QR rendering, the shared join form, and the QR page.
-   Joining is UI only: replace attempt() with a real request once Flask exists. */
+/* QR rendering, the shared "join a network" form, and the QR page. */
 (function (AS) {
-  const { $, $$, esc, icon } = AS;
+  const { $, esc, icon } = AS;
   const QUIET = 4;
 
   AS.qrSvg = function (text) {
@@ -16,82 +15,100 @@
   const STATES = {
     waiting: ["Waiting", "info", "clock", "Enter the host's address to begin."],
     connecting: ["Connecting", "warning", "refresh", "Trying to reach the host…"],
-    connected: ["Connected", "success", "checkCircle", "You are in the session."],
-    failed: ["Failed", "error", "alert", "The connection was refused. Check the address and try again."],
+    connected: ["Connected", "success", "checkCircle", "Host found. Opening AirShare…"],
     unavailable: ["Host unavailable", "error", "wifiOff", "Nothing answered. Check that the host is running and on the same network."]
   };
 
+  /* Join form: checks the host answers, then opens it. */
   AS.joinForm = function (root) {
     root.innerHTML =
       '<div class="scanner"><span class="scan-frame">' + icon("scan", "icon-lg") + "</span>" +
       '<button class="btn btn-secondary btn-sm" type="button" data-scan>' + icon("scan") + " Scan QR</button></div>" +
       '<form class="join-form" novalidate><div class="field"><label for="join-url">Host address</label>' +
-      '<div class="join-row"><input class="input" id="join-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="' + AS.mock.session.address + '" aria-describedby="join-error">' +
+      '<div class="join-row"><input class="input" id="join-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://192.168.x.x:5000" aria-describedby="join-error">' +
       '<button class="btn btn-primary" type="submit">Connect</button></div>' +
       '<span class="field-error" id="join-error" hidden></span></div></form>' +
-      '<div class="join-status" role="status"></div>' +
-      '<details class="state-preview"><summary>Preview connection states (demo)</summary><div class="tabs">' +
-      Object.keys(STATES).map((k) => '<button type="button" class="tab" data-value="' + k + '" aria-pressed="' + (k === "waiting") + '">' + STATES[k][0] + "</button>").join("") + "</div></details>";
+      '<div class="join-status" role="status"></div>';
 
     const status = $(".join-status", root), input = $("#join-url", root), error = $("#join-error", root);
     const submit = $('[type="submit"]', root);
-    let timer;
     const show = (key, note) => {
       const [label, tone, ic, text] = STATES[key];
       status.innerHTML = (key === "connecting" ? '<span class="spinner"></span>' : icon(ic)) +
         '<div><span class="badge badge-' + tone + '">' + label + "</span><p>" + esc(note || text) + "</p></div>";
     };
-    const invalid = (message) => {
-      error.textContent = message || "";
-      error.hidden = !message;
-      input.setAttribute("aria-invalid", !!message);
-    };
+    const invalid = (message) => { error.textContent = message || ""; error.hidden = !message; input.setAttribute("aria-invalid", !!message); };
 
-    $(".join-form", root).addEventListener("submit", (e) => {
+    $(".join-form", root).addEventListener("submit", async (e) => {
       e.preventDefault();
       const result = AS.validateAddress(input.value);
       invalid(result.error);
       if (result.error) { show("waiting"); input.focus(); return; }
       show("connecting");
       submit.disabled = true;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
+      try {
+        // no-cors: we can't read the reply from another address, but getting one proves the host is up
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), 5000);
+        await fetch(result.url + "/api/ping", { mode: "no-cors", signal: abort.signal });
+        clearTimeout(timer);
+        show("connected");
+        try { sessionStorage.removeItem("airshare.kicked"); } catch (err) { /* ignore */ }
+        setTimeout(() => { location.href = result.url === location.origin ? "dashboard.html" : result.url + "/onboarding.html"; }, 700);
+      } catch (err) {
+        show("unavailable");
         submit.disabled = false;
-        show("unavailable", "Demo build: AirShare has no server yet, so " + result.url + " was not contacted.");
-      }, 1200);
+      }
     });
     input.addEventListener("input", () => invalid());
-    $("[data-scan]", root).addEventListener("click", () => AS.toast("Camera scanning isn't built yet. Use your phone's camera or type the address.", "warning"));
-    AS.tabs($(".state-preview .tabs", root), (key) => { clearTimeout(timer); submit.disabled = false; show(key, "Preview: " + STATES[key][3]); });
+    $("[data-scan]", root).addEventListener("click", () => AS.toast("In-page scanning isn't available. Scan the host's QR code with your phone's camera app.", "warning"));
     show("waiting");
   };
 
   const joinRoot = $("#join-root");
   if (joinRoot) AS.joinForm(joinRoot);
 
+  /* Shows the host's real address as a QR code, or says why there isn't one. */
+  AS.renderQr = function (target, net) {
+    if (!net || net.no_network) {
+      target.innerHTML = '<div class="state state-error"><span class="icon-tile">' + icon("wifiOff") + "</span><p>No local network found.<br>Connect to Wi-Fi or start a hotspot, then restart AirShare.</p></div>";
+      return false;
+    }
+    target.innerHTML = AS.qrSvg(net.url);
+    return true;
+  };
+
   /* QR page */
   const box = $("#qr-code");
   if (!box) return;
-  const address = AS.mock.session.address;
-  const render = () => { box.innerHTML = AS.qrSvg(address); };
-  $("#qr-url").textContent = address;
-  render();
+  let address = "";
+
+  const refresh = () => AS.api.get("/api/network-info").then((net) => {
+    AS.net = net;
+    address = net.no_network ? "" : net.url;
+    $("#qr-url").textContent = address || "No network";
+    AS.renderQr(box, net);
+    ["#qr-copy", "#qr-download"].forEach((id) => { $(id).disabled = !address; });
+  }).catch(() => {
+    box.innerHTML = "";
+    $("#qr-url").textContent = "Server unreachable";
+    AS.toast("Could not retrieve the host address.", "error");
+  });
 
   $("#qr-copy").addEventListener("click", () => AS.copy(address).then(
     () => AS.toast("Address copied.", "success"),
     () => AS.toast("Couldn't copy. Select the address and copy it manually.", "error")
   ));
   $("#qr-download").addEventListener("click", () => {
-    const svg = AS.qrSvg(address).replace("<svg ", '<svg width="740" height="740" ');
-    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
     const a = document.createElement("a");
-    a.href = url;
-    a.download = "airshare-qr.svg";
+    a.href = "/api/qr";           // PNG generated by the server from the same address
+    a.download = "airshare-qr.png";
     a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   $("#qr-refresh").addEventListener("click", () => {
     box.innerHTML = '<span class="spinner"></span>';
-    setTimeout(() => { render(); AS.toast("QR code redrawn from the sample address."); }, 400);
+    refresh().then(() => AS.toast("QR code updated."));
   });
+  window.addEventListener("focus", () => { if (AS.net) refresh(); });   // network may have changed
+  AS.whenReady(refresh);
 })(window.AirShare);

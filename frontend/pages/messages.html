@@ -32,7 +32,7 @@
         <button class="icon-btn back-btn" type="button" id="back" aria-label="Back to conversations"><i data-icon="arrowLeft"></i></button>
         <span id="thread-avatar"></span>
         <div class="grow"><h3 class="truncate" id="thread-name"></h3><p class="truncate" id="thread-meta"></p></div>
-        <span class="badge badge-warning">Demo · offline</span>
+        <span class="badge badge-warning" data-status>Connecting</span>
         <button class="icon-btn" type="button" id="info-toggle" aria-label="Conversation details"><i data-icon="info"></i></button>
       </header>
       <div class="messages" id="messages" aria-live="polite"></div>
@@ -58,9 +58,10 @@
     </aside>
   </main>
   <script src="../js/icons.js"></script>
-  <script src="../js/mock-data.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/notifications.js"></script>
+  <script src="../assets/vendor/socket.io.min.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/messages.js"></script>
 </body>

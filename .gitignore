@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+uploads/
+airshare.db
+airshare.db-journal

@@ -29,7 +29,7 @@
         </div>
         <div class="search history-search"><i data-icon="search"></i><input class="input" type="search" id="search" placeholder="Search file or device" aria-label="Search by file or device name"></div>
       </div>
-      <div class="state" id="loading"><span class="spinner"></span><p>Loading sample history…</p></div>
+      <div class="state" id="loading"><span class="spinner"></span><p>Loading history…</p></div>
       <table class="table stack-table" id="table" hidden>
         <thead><tr><th>File</th><th>Direction</th><th>Device</th><th>Size</th><th>Date</th><th>Status</th></tr></thead>
         <tbody id="rows"></tbody>
@@ -38,9 +38,10 @@
     </section>
   </main>
   <script src="../js/icons.js"></script>
-  <script src="../js/mock-data.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/notifications.js"></script>
+  <script src="../assets/vendor/socket.io.min.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/history.js"></script>
 </body>
