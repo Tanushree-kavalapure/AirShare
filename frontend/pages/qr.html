@@ -27,7 +27,7 @@
           <button class="btn btn-secondary" type="button" id="qr-download"><i data-icon="download"></i> Download QR</button>
           <button class="btn btn-secondary" type="button" id="qr-refresh"><i data-icon="refresh"></i> Refresh QR</button>
         </div>
-        <div class="notice"><i data-icon="info"></i><span>Sample LAN address. The code scans, but nothing answers there until the AirShare server is built and supplies this device's real address.</span></div>
+        <div class="notice"><i data-icon="info"></i><span>Devices on the same Wi-Fi or hotspot can scan this code to open AirShare.</span></div>
       </section>
       <section class="card panel">
         <h3>Join an Existing Network</h3>
@@ -41,9 +41,10 @@
     </div>
   </main>
   <script src="../js/icons.js"></script>
-  <script src="../js/mock-data.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/notifications.js"></script>
+  <script src="../assets/vendor/socket.io.min.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/navigation.js"></script>
   <script src="../js/qrcode.js"></script>
   <script src="../js/qr.js"></script>

@@ -1,11 +1,13 @@
 /* Settings: a draft is edited across sections and saved to this browser. */
-(function (AS) {
-  const { $, $$, esc, icon, mock } = AS;
+AirShare.whenReady(function () {
+  const AS = AirShare;
+  const { $, $$, esc, icon } = AS;
+  let session = null;
   const SECTIONS = [
     ["profile", "Profile", "user"], ["appearance", "Appearance", "palette"], ["notifications", "Notifications", "bell"],
     ["files", "File Sharing", "folderUp"], ["privacy", "Privacy & Security", "shield"], ["session", "Session Management", "server"]
   ];
-  const load = () => Object.assign(AS.settings(), AS.profile());
+  const load = () => { const v = Object.assign(AS.settings(), AS.profile()); v.maxSizeMB = Math.min(v.maxSizeMB, AS.net.max_upload_mb); return v; };
   let saved = load(), draft = load(), section = location.hash.slice(1);
   if (!SECTIONS.some((s) => s[0] === section)) section = "profile";
 
@@ -27,7 +29,7 @@
     notifications: () => toggle("notifyMessages", "Messages", "When a new message arrives.") + toggle("notifyDevices", "Device connections", "When a device joins or leaves.") +
       toggle("notifyUploads", "File uploads", "When one of your uploads finishes.") + toggle("notifyDownloads", "File downloads", "When someone downloads your file.") +
       toggle("notifyComplete", "Transfer completion", "When any transfer completes."),
-    files: () => select("maxSizeMB", "Maximum file size", "Larger files are rejected before upload.", [[100, "100 MB"], [500, "500 MB"], [1024, "1 GB"], [2048, "2 GB"]]) +
+    files: () => select("maxSizeMB", "Maximum file size", "Larger files are rejected before upload.", [[100, "100 MB"], [500, "500 MB"], [1024, "1 GB"], [2048, "2 GB"]].filter((o) => o[0] <= AS.net.max_upload_mb)) +
       row("Allowed file types", "Choose which categories can be shared.", '<div class="checks">' + ["Documents", "Images", "Videos", "Archives"].map((t) => '<label><input type="checkbox" name="types" value="' + t + '"' + (draft.types.includes(t) ? " checked" : "") + ">" + t + "</label>").join("") + "</div>") +
       '<span class="field-error" data-error="types" hidden></span>' +
       select("permission", "Default sharing permission", "Who receives new files by default.", [["everyone", "Everyone"], ["selected", "Selected device"], ["ask", "Ask each time"]]) +
@@ -36,10 +38,10 @@
       select("visibility", "Session visibility", "Who can find this session.", [["lan", "Anyone on this network"], ["invite", "Only with QR or address"]]) +
       select("disconnect", "Disconnect permissions", "Who can remove a device.", [["host", "Host only"], ["all", "Any participant"]]) +
       select("fileAccess", "File access", "Who can download a shared file.", [["recipients", "Chosen recipients"], ["all", "All participants"]]),
-    session: () => row("Host status", esc(mock.session.host), '<span class="badge badge-warning">Demo · no server</span>') +
-      row("Session duration", "Sample value.", "<strong>" + mock.session.duration + "</strong>") +
-      row("Connected devices", mock.devices.filter((d) => d.online).length + " online in sample data.", '<a class="btn btn-secondary btn-sm" href="devices.html">Manage</a>') +
-      row("End session", "Disconnects every device from the host.", '<button type="button" class="btn btn-danger" id="end-session">End session</button>')
+    session: () => row("Host status", esc(AS.net.hostname) + " · " + (AS.net.no_network ? "no network" : esc(AS.net.url)), AS.me.host ? '<span class="badge badge-success">Hosting</span>' : '<span class="badge badge-info">Connected as guest</span>') +
+      row("Session duration", "Since the AirShare server started.", "<strong>" + (session ? AS.duration(session.uptime_seconds) : "–") + "</strong>") +
+      row("Connected devices", (session ? session.devices_online : "–") + " online right now.", '<a class="btn btn-secondary btn-sm" href="devices.html">Manage</a>') +
+      row("End session", AS.me.host ? "Disconnects every guest. They can join again by scanning the code." : "Only the host can end the session.", '<button type="button" class="btn btn-danger" id="end-session"' + (AS.me.host ? "" : " disabled") + ">End session</button>")
   };
 
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(saved);
@@ -95,8 +97,10 @@
     draft.device = draft.device.trim();
     const settings = {};
     Object.keys(AS.defaultSettings).forEach((k) => { settings[k] = draft[k]; });
-    const ok = AS.store.set("settings", settings) && AS.store.set("profile", { name: draft.name, device: draft.device, type: draft.type, avatar: draft.avatar });
+    const profile = { name: draft.name, device: draft.device, type: draft.type, avatar: draft.avatar };
+    const ok = AS.store.set("settings", settings) && AS.store.set("profile", profile);
     if (!ok) return state("Couldn't save. Browser storage is blocked.", "failed");
+    AS.register(profile).catch((err) => AS.toast("Saved here, but the host wasn't updated: " + err.message, "warning"));
     saved = JSON.parse(JSON.stringify(draft));
     state("Saved on this device", "saved");
     $(".side-user strong").textContent = draft.name;
@@ -115,14 +119,14 @@
     if (e.target.id !== "end-session") return;
     AS.modal({
       title: "End this session?",
-      body: '<p>Every connected device would be disconnected.</p><p class="muted small">Demo: no server is running, so there is nothing to shut down.</p>',
+      body: "<p>Every connected guest will be disconnected. Messages and files stay stored on this computer.</p>",
       actions: [
         { label: "Cancel", kind: "secondary" },
-        { label: "End session", kind: "danger", onClick: () => { location.href = "connect.html"; } }
+        { label: "End session", kind: "danger", onClick: () => { AS.api.post("/api/session/end").then(() => AS.toast("All guests were disconnected.", "success")).catch((err) => AS.toast(err.message, "error")); } }
       ]
     });
   });
 
   window.addEventListener("beforeunload", (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
-  render();
-})(window.AirShare);
+  AS.api.get("/api/stats").then((v) => { session = v; }).catch(() => {}).then(render);
+});

@@ -80,11 +80,11 @@
     const value = raw.trim();
     if (!value) return { error: "Enter the host's address." };
     let url;
-    try { url = new URL(value); } catch (e) { return { error: "Use a full address, like http://192.168.1.5:5000" }; }
+    try { url = new URL(value); } catch (e) { return { error: "Use a full address, like http://192.168.x.x:5000" }; }
     if (!/^https?:$/.test(url.protocol)) return { error: "The address must start with http:// or https://" };
     const host = url.hostname;
     if (host === "localhost" || /^127\./.test(host) || host === "0.0.0.0" || host === "[::1]")
-      return { error: "That address only works on the host itself. Use its network IP, like 192.168.1.5." };
+      return { error: "That address only works on the host itself. Use its network IP, like 192.168.x.x." };
     const typed = value.replace(/^https?:\/\//i, "").split(/[/:?#]/)[0];
     if (/^[\d.]+$/.test(typed)) {
       const parts = typed.split(".");
@@ -165,6 +165,25 @@
       AS.$$(".tab", root).forEach((t) => t.setAttribute("aria-pressed", t === tab));
       onChange(tab.dataset.value);
     });
+  };
+
+  /* Times arrive from the server as UTC ISO strings. */
+  AS.clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  AS.dayTime = function (iso) {
+    const d = new Date(iso);
+    const today = d.toDateString() === new Date().toDateString();
+    return (today ? "Today" : d.toLocaleDateString([], { day: "numeric", month: "short" })) + ", " + AS.clock(iso);
+  };
+  AS.ago = function (iso) {
+    const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (s < 60) return "Just now";
+    if (s < 3600) return Math.floor(s / 60) + " min ago";
+    if (s < 86400) return Math.floor(s / 3600) + " h ago";
+    return AS.dayTime(iso);
+  };
+  AS.duration = function (seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60);
+    return h ? h + "h " + m + "m" : m + "m";
   };
 
   AS.applyAppearance();

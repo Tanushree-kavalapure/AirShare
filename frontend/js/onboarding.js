@@ -60,19 +60,31 @@
     const mode = AS.store.get("mode", "host");
     $('[data-panel="' + (mode === "join" ? "join" : "host") + '"]').classList.add("preferred");
     $("#host-device").textContent = AS.profile().device;
-    let hosting = false;
-    startHost.addEventListener("click", () => {
-      hosting = !hosting;
-      const address = AS.mock.session.address;
-      startHost.innerHTML = AS.icon("power") + (hosting ? " Stop preview" : " Start Hosting");
-      startHost.className = "btn btn-lg " + (hosting ? "btn-secondary" : "btn-primary");
-      $("#host-status").innerHTML = hosting ? '<span class="badge badge-warning">Hosting preview</span>' : '<span class="badge">Not hosting</span>';
-      $("#host-address").textContent = hosting ? address : "Shown after hosting starts";
-      $("#host-address").classList.toggle("muted", !hosting);
-      const slot = $("#host-qr");
-      slot.classList.toggle("filled", hosting);
-      slot.innerHTML = hosting ? AS.qrSvg(address) : AS.icon("qr", "icon-lg") + "<span>QR code appears after hosting</span>";
-      $("#host-note").hidden = !hosting;
+    $("#host-address").textContent = "Shown after hosting starts";
+    $('.flow-footer a').textContent = "Open dashboard";
+    $('.flow-footer a').addEventListener("click", () => { try { sessionStorage.removeItem("airshare.kicked"); } catch (e) { /* ignore */ } });
+    try { sessionStorage.removeItem("airshare.kicked"); } catch (e) { /* ignore */ }
+
+    /* The Flask server is already running; this shows the address other devices should use. */
+    startHost.addEventListener("click", async () => {
+      startHost.disabled = true;
+      try {
+        const net = await AS.api.get("/api/network-info");
+        AS.net = net;
+        const slot = $("#host-qr");
+        const ok = AS.renderQr(slot, net);
+        slot.classList.toggle("filled", ok);
+        $("#host-status").innerHTML = ok ? '<span class="badge badge-success">Hosting</span>' : '<span class="badge badge-error">No network</span>';
+        $("#host-address").textContent = ok ? net.url : "No local network found";
+        $("#host-address").classList.toggle("muted", !ok);
+        const note = $("#host-note");
+        note.hidden = false;
+        $("span", note).textContent = ok ? "Other devices on the same Wi-Fi or hotspot can scan this code or type the address. Keep this computer running AirShare." : "Connect to Wi-Fi or start a hotspot, then restart AirShare so other devices can reach it.";
+        startHost.innerHTML = AS.icon("refresh") + " Refresh address";
+      } catch (e) {
+        AS.toast("Can't reach the AirShare server. Start it with python app.py.", "error");
+      }
+      startHost.disabled = false;
     });
   }
 })(window.AirShare);
